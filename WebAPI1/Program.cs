@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using WebAPI1.Data;
+
 namespace WebAPI1
 {
     public class Program
@@ -6,6 +9,8 @@ namespace WebAPI1
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("AppConnection")));
 
             // Add services to the container.
 
